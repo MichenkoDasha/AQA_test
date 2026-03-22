@@ -5,9 +5,9 @@ import { RegisterPage } from '../scr/pages/register.page';
 import {CommentPage} from '../scr/pages/commentArticle.page';
 
 let user = {
-email: faker.internet.email(),
-password: faker.internet.password(),
-username: faker.name.fullName({lastName: 'Bin'}),
+  email: faker.internet.email(),
+  password: faker.internet.password(),
+  username: faker.name.fullName({lastName: 'Bin'}),
 }
 let commentArt = {
   comment: faker.word.verb(),
@@ -23,7 +23,7 @@ const commentPage = new CommentPage(page);
 await main.open();
 await main.gotoRegister();
 await regPage.signup(user);
-await commentArticle.comArticle(commentArt);
+await commentArticle.addComment(commentArt);
 
 await expect(page.getByText(commentArt.comment)).toBeVisible({ timeout: 10000 });
 });

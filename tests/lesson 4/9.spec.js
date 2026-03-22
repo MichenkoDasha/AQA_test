@@ -6,9 +6,9 @@ import { FavoritePage } from '../scr/pages/favorite.page';
 import { FavoriteArt } from '../scr/pages/countFavorite.page';
 
 let user = {
-email: faker.internet.email(),
-password: faker.internet.password(),
-username: faker.name.fullName({lastName: 'Bin'}),
+    email: faker.internet.email(),
+    password: faker.internet.password(),
+    username: faker.name.fullName({lastName: 'Bin'}),
 }
 
 

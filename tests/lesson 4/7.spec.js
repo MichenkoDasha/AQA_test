@@ -7,9 +7,9 @@ import { ArticlesPage } from '../scr/pages/articles.page';
 import { EditPage } from '../scr/pages/editArticles.page';
 
 let user = {
-email: faker.internet.email(),
-password: faker.internet.password(),
-username: faker.name.fullName({lastName: 'Bin'}),
+    email: faker.internet.email(),
+    password: faker.internet.password(),
+    username: faker.name.fullName({lastName: 'Bin'}),
 }
 let article = {
     title: faker.animal.bear() + '-test-' + Math.floor(Math.random() * 1000),

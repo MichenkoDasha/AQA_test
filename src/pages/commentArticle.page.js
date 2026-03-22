@@ -9,7 +9,7 @@ export class CommentPage {
         
     }
 
-    async comArticle(commentArt) {
+    async addComment(commentArt) {
         const { comment } = commentArt;
 
         await this.allfeedButton.click();
