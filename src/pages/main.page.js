@@ -1,5 +1,4 @@
-export class MainPage
-{
+export class MainPage {
 constructor(page)
 {
     this.page = page;
