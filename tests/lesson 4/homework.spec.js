@@ -5,6 +5,8 @@ import { PublishPage } from '../../src/pages/publish.page';
 import { ArticlesPage } from '../../src/pages/articles.page';
 import { ArticlePage } from '../../src/pages/allArticle.page';
 import {MainPage} from '../../src/pages/main.page';
+import { HomePage } from '../../src/pages/home.page';
+import { ProfilePage } from '../../src/profile.page';
 
 
 let user = {
@@ -68,7 +70,6 @@ const main = new MainPage(page);
 const regPage = new RegisterPage(page);
 const publish = new PublishPage(page);
 const commentArticle = new ArticlePage(page);
-const commentPage = new ArticlePage(page);
 
 await main.open();
 await main.gotoRegister();
@@ -76,7 +77,8 @@ await regPage.signup(user);
 await publish.publishArticle(article);
 await commentArticle.addComment(commentArt);
 
-await expect(page.getByText(commentArt.comment)).toBeVisible({ timeout: 10000 });
+await expect(commentArticle.commentText).toBeVisible(commentArt.comment);
+
 });
 
 test('Поставить лайк', async ({ page }) => {
@@ -84,14 +86,17 @@ test('Поставить лайк', async ({ page }) => {
 const main = new MainPage(page);
 const regPage = new RegisterPage(page);
 const publish = new PublishPage(page);
-const favorite = new ArticlePage(page);
+const goToHome = new ArticlePage(page);
+const favorite = new HomePage(page);
 const countArts = new ArticlePage(page);
+
 
 await main.open();
 await main.gotoRegister();
 await regPage.signup(user);
 await publish.publishArticle(article);
-await favorite.favoriteArticle();
+await goToHome.clickHome();
+await favorite.clickArticle(article.title);
 const count = await countArts.getCountArt();
 await favorite.clickFavoritButton();
 const newCount = await countArts.getCountArt();
@@ -103,14 +108,18 @@ test('Удаление статьи', async ({ page }) => {
 const main = new MainPage(page);
 const regPage = new RegisterPage(page);
 const publish = new PublishPage(page);
+const articleName = new ArticlesPage(page);
 const delArt = new ArticlePage(page);
+const goToProfile = new ProfilePage(page);
 
 await main.open();
 await main.gotoRegister();
 await regPage.signup(user);
 await publish.publishArticle(article);
-await expect(page.getByText(article.title)).toBeVisible();
+await expect(articleName.getArticlesTitle()).toContainText(article.title);
 
 await delArt.deleteArticle();
-await expect(page.getByText(article.title)).not.toBeVisible();
+await goToProfile.clickProfile();
+await expect(articleName.getArticlesTitle()).not.toContainText(article.title);
+
 });

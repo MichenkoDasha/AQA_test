@@ -3,12 +3,12 @@ export class ArticlePage {
         this.page = page;
         this.pageArt = page;
 
-        this.allFeedButton = page.getByRole('button', { name: 'Global Feed' });
-        this.articleLink = page.locator('h1').first();
+        
         this.home = page.getByRole('link', { name: ' Home' });
         this.commentInput = page.getByRole('textbox', { name: 'Write a comment...' });
         this.commentButton = page.getByRole('button', { name: 'Post Comment' });
-
+        this.commentText = page.locator('.card-text');
+        
         this.deleteButton = page.getByRole('button', { name: 'Delete Article' }).first();
 
         this.editArtButton = page.getByRole('link', { name: 'Edit Article' });
@@ -18,7 +18,6 @@ export class ArticlePage {
         this.tagsInput = page.getByRole('textbox', { name: 'Enter tags' });
         this.EditButton = page.getByRole('button', { name: 'Update Article' });
 
-        this.favoriteButton = page.getByRole('button', { name: 'Favorite' }).first();
         this.articlesTitle = page.getByRole('heading');
 
         this.counterLocator = page.locator('.counter >> nth=1');
@@ -66,14 +65,10 @@ export class ArticlePage {
         return this.articlesTitle;
     }
 
-     async favoriteArticle() {
-
+     async clickHome() {
         await this.home.click();
-        await this.allFeedButton.click();
-        await this.pageArt.goto('https://realworld.qa.guru/#/article/ + ${article}');
+        
     }
 
-    async clickFavoritButton() {
-        await this.favoriteButton.click();
-    }
+    
 }
