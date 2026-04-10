@@ -1,80 +1,62 @@
 import { test, expect } from '@playwright/test';
-import {faker} from '@faker-js/faker';
-import { RegisterPage } from '../../src/pages/register.page';
-import { PublishPage } from '../../src/pages/publish.page';
+
+//import { PublishPage } from '../../src/pages/publish.page';
 import { ArticlesPage } from '../../src/pages/articles.page';
 import { ArticlePage } from '../../src/pages/allArticle.page';
-import {MainPage} from '../../src/pages/main.page';
 import { HomePage } from '../../src/pages/home.page';
 import { ProfilePage } from '../../src/profile.page';
 
+import { App } from '../../src/pages/app.page';
+import { UserBuilder, ArticleBuilder, EditArticleBuilder } from '../../src/helpers/builders/index';
 
-let user = {
-    email: faker.internet.email(),
-    password: faker.internet.password(),
-    username: faker.name.fullName({lastName: 'Bin'}),
-}
-let article = {
-    title: faker.animal.bear() + '-test-' + Math.floor(Math.random() * 1000),
-    description: 'о чем-то еще',
-    body: 'это тело',
-    tags: 'test',
-}
-let articleEdit = {
-    titleEdit: faker.animal.bird() + '-test-' + Math.floor(Math.random() * 1000),
-    descriptionEdit: 'новый текст',
-    bodyEdit: 'это новое тело',
-    tagsEdit: 'test',
-}
-
+const user = new UserBuilder().withEmail().withPassword().withUsername().build();
+const article = new ArticleBuilder().withTitle().withDescription().withBody().withtags().build();
+const articleEdit = new EditArticleBuilder().withTitleEdit().withDescriptionEdit().withBodyEdit().withtagsEdit().build();
 let commentArt = {
-  comment: faker.word.verb(),
+  comment: "Комментарий для статьи",
 }
 
 test('Публикация статьи', async ({ page }) => {
-    
-const main = new MainPage(page);
-const regPage = new RegisterPage(page);
-const publish = new PublishPage(page);
-const articleName = new ArticlesPage(page);
-const editArticles = new ArticlePage(page);
+const app = new App(page);
+await app.main.open();
 
-await main.open();
-await main.gotoRegister();
-await regPage.signup(user);
-await publish.publishArticle(article);
 
-await expect(articleName.getArticlesTitle()).toContainText(article.title);
+
+await app.main.open();
+await app.main.gotoRegister();
+await app.regPage.signup(user);
+await app.publish.publishArticle(article);
+
+await expect(app.articleName.getArticlesTitle()).toContainText(article.title);
 });
 
 test('Изменение статьи', async ({ page }) => {
-    
-const main = new MainPage(page);
-const regPage = new RegisterPage(page);
-const publish = new PublishPage(page);
-const articleName = new ArticlePage(page);
-const editArticles = new ArticlePage(page);
+const app = new App(page);
+await app.main.open();
 
-await main.open();
-await main.gotoRegister();
-await regPage.signup(user);
-await publish.publishArticle(article);
-await editArticles.editArticle(articleEdit);
+
+const articleName = new ArticlePage(page);
+
+await app.main.open();
+await app.main.gotoRegister();
+await app.regPage.signup(user);
+await app.publish.publishArticle(article);
+await app.editArticles.editArticle(articleEdit);
 
 await expect(articleName.getArticlesTitle()).toContainText(articleEdit.titleEdit);
 });
 
 test('Комментирование статьи', async ({ page }) => {
-    
-const main = new MainPage(page);
-const regPage = new RegisterPage(page);
-const publish = new PublishPage(page);
+const app = new App(page);
+await app.main.open();
+
 const commentArticle = new ArticlePage(page);
 
-await main.open();
-await main.gotoRegister();
-await regPage.signup(user);
-await publish.publishArticle(article);
+
+await app.main.open();
+await app.main.gotoRegister();
+await app.regPage.signup(user);
+await app.publish.publishArticle(article);
 await commentArticle.addComment(commentArt);
 
 await expect(commentArticle.commentText).toBeVisible(commentArt.comment);
@@ -82,19 +64,18 @@ await expect(commentArticle.commentText).toBeVisible(commentArt.comment);
 });
 
 test('Поставить лайк', async ({ page }) => {
-    
-const main = new MainPage(page);
-const regPage = new RegisterPage(page);
-const publish = new PublishPage(page);
+const app = new App(page);
+await app.main.open();
+
 const goToHome = new ArticlePage(page);
 const favorite = new HomePage(page);
 const countArts = new ArticlePage(page);
 
 
-await main.open();
-await main.gotoRegister();
-await regPage.signup(user);
-await publish.publishArticle(article);
+await app.main.open();
+await app.main.gotoRegister();
+await app.regPage.signup(user);
+await app.publish.publishArticle(article);
 await goToHome.clickHome();
 await favorite.clickArticle(article.title);
 const count = await countArts.getCountArt();
@@ -104,19 +85,18 @@ expect(newCount).toEqual(count + 1);
 });
 
 test('Удаление статьи', async ({ page }) => {
-    
-const main = new MainPage(page);
-const regPage = new RegisterPage(page);
-const publish = new PublishPage(page);
+const app = new App(page);
+await app.main.open();
+
 const articleName = new ArticlesPage(page);
 const delArt = new ArticlePage(page);
 const goToProfile = new ProfilePage(page);
 
-await main.open();
-await main.gotoRegister();
-await regPage.signup(user);
-await publish.publishArticle(article);
-await expect(articleName.getArticlesTitle()).toContainText(article.title);
+await app.main.open();
+await app.main.gotoRegister();
+await app.regPage.signup(user);
+await app.publish.publishArticle(article);
+await expect(app.articleName.getArticlesTitle()).toContainText(article.title);
 
 await delArt.deleteArticle();
 await goToProfile.clickProfile();
